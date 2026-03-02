@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAVIX</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Welcome / Setup View -->
+    <div id="welcome-view" class="view hidden">
+        <div class="settings-content"
+            style="text-align: center; justify-content: center; display: flex; flex-direction: column; height: 100%;">
+            <div style="margin-bottom: 20px;">
+                <img src="icons/icon128.png" alt="NAVIX Logo"
+                    style="width: 80px; height: 80px; filter: drop-shadow(0 0 10px var(--accent));">
+            </div>
+            <h1>Welcome to NAVIX</h1>
+            <p class="tagline">Your AI Guide for Every Website</p>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Let's set up your AI assistant.</p>
+
+            <div class="input-group">
+                <label for="setup-api-key">Gemini API Key</label>
+                <input type="password" id="setup-api-key" placeholder="Paste key from Google AI Studio">
+            </div>
+
+            <div class="input-group">
+                <label for="setup-model">Select Model</label>
+                <select id="setup-model">
+                    <option value="gemini-3-flash-preview">Gemini 3.0 Flash Preview (Recommended)</option>
+                    <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast & Balanced)</option>
+                    <option value="gemini-2.5-pro">Gemini 2.5 Pro (High Reasoning)</option>
+                </select>
+            </div>
+
+            <button id="save-setup-btn" class="primary-btn">Get Started</button>
+        </div>
+    </div>
+
+    <!-- Main App View -->
+    <div id="main-view" class="view">
+
+        <header>
+            <div class="logo">
+                <img src="icons/icon48.png" alt="Logo"
+                    style="width:28px; height:28px; vertical-align:middle; margin-right:8px;">
+                NAVIX
+            </div>
+            <div>
+                <button id="header-navigate-btn" class="icon-btn" title="Navigate"
+                    style="display: none; padding: 4px 8px; margin-right: 8px; font-size: 12px; background: var(--accent); color: white; border-radius: 4px;">🗺️
+                    Navigate</button>
+                <button id="settings-icon-btn" class="icon-btn" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="navigation-tab">Navigation Mode</button>
+            <button class="tab-btn" data-tab="chat-tab">Ask AI</button>
+        </nav>
+
+        <div class="tab-content">
+            <!-- Navigation Tab -->
+            <div id="navigation-tab" class="tab-pane active">
+                <div class="site-info">
+                    <span>Current Site:</span> <strong id="current-domain">Detecting...</strong>
+                </div>
+
+                <div class="input-group">
+                    <label for="user-goal">What is your goal?</label>
+                    <input type="text" id="user-goal" placeholder="e.g. Create account, Find pricing..."
+                        autocomplete="off">
+                </div>
+
+                <button id="generate-navigation-btn" class="primary-btn">
+                    <span>Generate Navigation</span> 🚀
+                </button>
+
+                <div id="navigation-output" class="output-area hidden">
+                    <div class="content"></div>
+                </div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div id="chat-tab" class="tab-pane">
+                <div id="chat-history" class="chat-container">
+                    <div class="message ai">
+                        Hi! I'm your NAVIX assistant. How can I help?
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <textarea id="chat-input" placeholder="Type a message..." rows="1"></textarea>
+                    <button id="send-chat-btn" class="primary-btn">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Overlay -->
+    <div id="settings-view" class="view hidden">
+        <header>
+            <button id="back-from-settings" class="icon-btn">← Back</button>
+            <h2>Settings</h2>
+        </header>
+        <div class="settings-content">
+
+            <div class="input-group">
+                <label for="settings-theme">Theme</label>
+                <select id="settings-theme">
+                    <option value="dark">🌙 Dark Mode</option>
+                    <option value="light">☀️ Light Mode</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <label>Enable Smart Help Popup</label>
+                <label class="switch">
+                    <input type="checkbox" id="smartHelpToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <label>Highlight Important Buttons</label>
+                <label class="switch">
+                    <input type="checkbox" id="highlightToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <label>Enable Navigation Mode</label>
+                <label class="switch">
+                    <input type="checkbox" id="navigationToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="input-group">
+                <label for="settings-api-key">API Key</label>
+                <input type="password" id="settings-api-key">
+            </div>
+
+            <div class="input-group">
+                <label for="settings-model">Model</label>
+                <select id="settings-model">
+                    <option value="gemini-3-flash-preview">Gemini 3.0 Flash Preview (Recommended)</option>
+                    <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast & Balanced)</option>
+                    <option value="gemini-2.5-pro">Gemini 2.5 Pro (High Reasoning)</option>
+                </select>
+            </div>
+
+            <button id="save-settings-btn" class="primary-btn">Save Changes</button>
+            <button id="clear-data-btn" class="danger-btn">Clear Data & Reset</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
